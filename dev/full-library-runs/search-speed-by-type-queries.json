@@ -13,9 +13,7 @@
       "exact",
       "אמר"
      ],
-     "cs": [
-      "אמר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -30,9 +28,7 @@
       "exact",
       "יצחק"
      ],
-     "cs": [
-      "יצחק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -47,9 +43,7 @@
       "exact",
       "זרזיר"
      ],
-     "cs": [
-      "זרזיר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -72,10 +66,7 @@
       "אמר",
       "רבי"
      ],
-     "cs": [
-      "אמר",
-      "רבי"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -95,10 +86,7 @@
       "אברהם",
       "יצחק"
      ],
-     "cs": [
-      "אברהם",
-      "יצחק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -118,10 +106,7 @@
       "זרזיר",
       "עורב"
      ],
-     "cs": [
-      "זרזיר",
-      "עורב"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -148,10 +133,7 @@
       "אמר",
       "רבי"
      ],
-     "cs": [
-      "--cross-line",
-      "\"אמר רבי\""
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -169,10 +151,7 @@
       "אברהם",
       "יצחק"
      ],
-     "cs": [
-      "--cross-line",
-      "\"אברהם יצחק\""
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -190,10 +169,7 @@
       "זרזיר",
       "מתנים"
      ],
-     "cs": [
-      "--cross-line",
-      "\"זרזיר מתנים\""
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -217,14 +193,7 @@
       "אמר",
       "רבי"
      ],
-     "cs": [
-      "--distance",
-      "3",
-      "--ordered",
-      "--cross-line",
-      "אמר",
-      "רבי"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -244,14 +213,7 @@
       "אברהם",
       "יצחק"
      ],
-     "cs": [
-      "--distance",
-      "3",
-      "--ordered",
-      "--cross-line",
-      "אברהם",
-      "יצחק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -271,14 +233,7 @@
       "זרזיר",
       "מתנים"
      ],
-     "cs": [
-      "--distance",
-      "3",
-      "--ordered",
-      "--cross-line",
-      "זרזיר",
-      "מתנים"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -305,13 +260,7 @@
       "אמר",
       "רבי"
      ],
-     "cs": [
-      "--distance",
-      "3",
-      "--cross-line",
-      "אמר",
-      "רבי"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -333,13 +282,7 @@
       "אברהם",
       "יצחק"
      ],
-     "cs": [
-      "--distance",
-      "3",
-      "--cross-line",
-      "אברהם",
-      "יצחק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -361,13 +304,7 @@
       "זרזיר",
       "מתנים"
      ],
-     "cs": [
-      "--distance",
-      "3",
-      "--cross-line",
-      "זרזיר",
-      "מתנים"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -391,9 +328,7 @@
       "--suffixes",
       "אמר"
      ],
-     "cs": [
-      "אמר*"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -409,9 +344,7 @@
       "--suffixes",
       "יצחק"
      ],
-     "cs": [
-      "יצחק*"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -427,9 +360,7 @@
       "--suffixes",
       "זרזיר"
      ],
-     "cs": [
-      "זרזיר*"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -452,9 +383,7 @@
       "--prefixes",
       "אמר"
      ],
-     "cs": [
-      "*אמר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -470,9 +399,7 @@
       "--prefixes",
       "יצחק"
      ],
-     "cs": [
-      "*יצחק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -488,9 +415,7 @@
       "--prefixes",
       "זרזיר"
      ],
-     "cs": [
-      "*זרזיר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -513,9 +438,7 @@
       "--partial",
       "אמר"
      ],
-     "cs": [
-      "*אמר*"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -531,9 +454,7 @@
       "--partial",
       "יצחק"
      ],
-     "cs": [
-      "*יצחק*"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -549,9 +470,7 @@
       "--partial",
       "זרזיר"
      ],
-     "cs": [
-      "*זרזיר*"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -849,9 +768,7 @@
       "1",
       "תורה"
      ],
-     "cs": [
-      "תורה~1"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "fuzzy",
@@ -870,9 +787,7 @@
       "1",
       "יצחק"
      ],
-     "cs": [
-      "יצחק~1"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "fuzzy",
@@ -891,9 +806,7 @@
       "1",
       "זרזיר"
      ],
-     "cs": [
-      "זרזיר~1"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "fuzzy",
@@ -912,9 +825,7 @@
       "1",
       "ירושלים"
      ],
-     "cs": [
-      "ירושלים~1"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "fuzzy",
@@ -933,9 +844,7 @@
       "1",
       "והשתחויתם"
      ],
-     "cs": [
-      "והשתחויתם~1"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "fuzzy",
@@ -960,9 +869,7 @@
       "2",
       "תורה"
      ],
-     "cs": [
-      "תורה~2"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "fuzzy",
@@ -981,9 +888,7 @@
       "2",
       "יצחק"
      ],
-     "cs": [
-      "יצחק~2"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "fuzzy",
@@ -1002,9 +907,7 @@
       "2",
       "זרזיר"
      ],
-     "cs": [
-      "זרזיר~2"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "fuzzy",
@@ -1023,9 +926,7 @@
       "2",
       "ירושלים"
      ],
-     "cs": [
-      "ירושלים~2"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "fuzzy",
@@ -1044,9 +945,7 @@
       "2",
       "והשתחויתם"
      ],
-     "cs": [
-      "והשתחויתם~2"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "fuzzy",
@@ -1069,9 +968,7 @@
       "exact",
       "אָמַר"
      ],
-     "cs": [
-      "אָמַר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -1086,9 +983,7 @@
       "exact",
       "יִצְחָק"
      ],
-     "cs": [
-      "יִצְחָק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -1103,9 +998,7 @@
       "exact",
       "זַרְזִיר"
      ],
-     "cs": [
-      "זַרְזִיר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -1127,11 +1020,7 @@
       "--nikud",
       "אָמַר"
      ],
-     "cs": [
-      "--opt",
-      "MatchNikud",
-      "אָמַר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -1148,11 +1037,7 @@
       "--nikud",
       "יִצְחָק"
      ],
-     "cs": [
-      "--opt",
-      "MatchNikud",
-      "יִצְחָק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -1169,11 +1054,7 @@
       "--nikud",
       "זַרְזִיר"
      ],
-     "cs": [
-      "--opt",
-      "MatchNikud",
-      "זַרְזִיר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -1195,11 +1076,7 @@
       "--grammar-suffixes",
       "תורה"
      ],
-     "cs": [
-      "--opt",
-      "GrammarPrefixes,GrammarSuffixes",
-      "תורה"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1216,11 +1093,7 @@
       "--grammar-suffixes",
       "יצחק"
      ],
-     "cs": [
-      "--opt",
-      "GrammarPrefixes,GrammarSuffixes",
-      "יצחק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1237,11 +1110,7 @@
       "--grammar-suffixes",
       "זרזיר"
      ],
-     "cs": [
-      "--opt",
-      "GrammarPrefixes,GrammarSuffixes",
-      "זרזיר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1263,11 +1132,7 @@
       "--ktiv",
       "תורה"
      ],
-     "cs": [
-      "--opt",
-      "KtivMaleHaser",
-      "תורה"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1283,11 +1148,7 @@
       "--ktiv",
       "יצחק"
      ],
-     "cs": [
-      "--opt",
-      "KtivMaleHaser",
-      "יצחק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1303,11 +1164,7 @@
       "--ktiv",
       "זרזיר"
      ],
-     "cs": [
-      "--opt",
-      "KtivMaleHaser",
-      "זרזיר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1330,10 +1187,7 @@
       "רבי",
       "אמר"
      ],
-     "cs": [
-      "אמר",
-      "-רבי"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1350,10 +1204,7 @@
       "אברהם",
       "יצחק"
      ],
-     "cs": [
-      "יצחק",
-      "-אברהם"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1370,10 +1221,7 @@
       "עורב",
       "זרזיר"
      ],
-     "cs": [
-      "זרזיר",
-      "-עורב"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1555,14 +1403,7 @@
       "אמר",
       "רבי"
      ],
-     "cs": [
-      "--distance",
-      "0",
-      "--ordered",
-      "--cross-line",
-      "אמר",
-      "רבי"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1582,14 +1423,7 @@
       "אברהם",
       "יצחק"
      ],
-     "cs": [
-      "--distance",
-      "0",
-      "--ordered",
-      "--cross-line",
-      "אברהם",
-      "יצחק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1609,14 +1443,7 @@
       "זרזיר",
       "מתנים"
      ],
-     "cs": [
-      "--distance",
-      "0",
-      "--ordered",
-      "--cross-line",
-      "זרזיר",
-      "מתנים"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1641,11 +1468,7 @@
       "אמר",
       "רבי"
      ],
-     "cs": [
-      "--same-section",
-      "אמר",
-      "רבי"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1664,11 +1487,7 @@
       "אברהם",
       "יצחק"
      ],
-     "cs": [
-      "--same-section",
-      "אברהם",
-      "יצחק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1687,11 +1506,7 @@
       "זרזיר",
       "עורב"
      ],
-     "cs": [
-      "--same-section",
-      "זרזיר",
-      "עורב"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "advanced",
@@ -1717,11 +1532,7 @@
       "top:50",
       "אמר"
      ],
-     "cs": [
-      "--books",
-      "top:50",
-      "אמר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -1740,11 +1551,7 @@
       "top:50",
       "יצחק"
      ],
-     "cs": [
-      "--books",
-      "top:50",
-      "יצחק"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -1763,11 +1570,7 @@
       "top:50",
       "זרזיר"
      ],
-     "cs": [
-      "--books",
-      "top:50",
-      "זרזיר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -1792,11 +1595,7 @@
       "top:1",
       "אמר"
      ],
-     "cs": [
-      "--books",
-      "top:1",
-      "אמר"
-     ],
+     "cs": null,
      "otz": [
       "--mode",
       "exact",
@@ -1815,12 +1614,14 @@
       "top:1",
       "יצחק"
      ],
-     "cs": [
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
       "--books",
       "top:1",
       "יצחק"
-     ],
-     "otz": null
+     ]
     },
     {
      "id": "books1-rare",
@@ -1832,12 +1633,14 @@
       "top:1",
       "זרזיר"
      ],
-     "cs": [
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
       "--books",
       "top:1",
       "זרזיר"
-     ],
-     "otz": null
+     ]
     }
    ]
   },
@@ -1856,7 +1659,13 @@
       "אמר"
      ],
      "cs": null,
-     "otz": null
+     "otz": [
+      "--mode",
+      "exact",
+      "--order",
+      "relevance",
+      "אמר"
+     ]
     },
     {
      "id": "relevance-medium",
@@ -1869,7 +1678,13 @@
       "יצחק"
      ],
      "cs": null,
-     "otz": null
+     "otz": [
+      "--mode",
+      "exact",
+      "--order",
+      "relevance",
+      "יצחק"
+     ]
     },
     {
      "id": "relevance-rare",
@@ -1882,7 +1697,13 @@
       "זרזיר"
      ],
      "cs": null,
-     "otz": null
+     "otz": [
+      "--mode",
+      "exact",
+      "--order",
+      "relevance",
+      "זרזיר"
+     ]
     }
    ],
    "note": "Dart only (C# API: catalog order, Kitvei HaKodesh uses no other); Otzaria: not run."
@@ -1904,7 +1725,16 @@
       "רבי"
      ],
      "cs": null,
-     "otz": null
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "paragraph",
+      "--order",
+      "relevance",
+      "אמר",
+      "רבי"
+     ]
     },
     {
      "id": "relevance-words-medium",
@@ -1919,7 +1749,16 @@
       "יצחק"
      ],
      "cs": null,
-     "otz": null
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "paragraph",
+      "--order",
+      "relevance",
+      "אברהם",
+      "יצחק"
+     ]
     },
     {
      "id": "relevance-words-rare",
@@ -1934,7 +1773,16 @@
       "עורב"
      ],
      "cs": null,
-     "otz": null
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "paragraph",
+      "--order",
+      "relevance",
+      "זרזיר",
+      "עורב"
+     ]
     }
    ],
    "note": "Dart only."
@@ -1956,7 +1804,15 @@
       "אמר"
      ],
      "cs": null,
-     "otz": null
+     "otz": [
+      "--mode",
+      "exact",
+      "--order",
+      "generation",
+      "--generations",
+      "@generations",
+      "אמר"
+     ]
     },
     {
      "id": "generation-medium",
@@ -1971,7 +1827,15 @@
       "יצחק"
      ],
      "cs": null,
-     "otz": null
+     "otz": [
+      "--mode",
+      "exact",
+      "--order",
+      "generation",
+      "--generations",
+      "@generations",
+      "יצחק"
+     ]
     },
     {
      "id": "generation-rare",
@@ -1986,7 +1850,15 @@
       "זרזיר"
      ],
      "cs": null,
-     "otz": null
+     "otz": [
+      "--mode",
+      "exact",
+      "--order",
+      "generation",
+      "--generations",
+      "@generations",
+      "זרזיר"
+     ]
     }
    ],
    "note": "Dart only. Generations: the harness gives each book its catalog-order block of 1,000 books (speed depends on the sort, not on the values)."

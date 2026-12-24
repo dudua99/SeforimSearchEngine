@@ -1,0 +1,2679 @@
+{
+ "_note": "own queries, speed",
+ "types": [
+  {
+   "id": "xgram1",
+   "name": "Grammar options, one word",
+   "queries": [
+    {
+     "id": "xgram1-1",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--cross-line",
+      "שלום"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "שלום"
+     ]
+    },
+    {
+     "id": "xgram1-2",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--cross-line",
+      "ספר"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "ספר"
+     ]
+    },
+    {
+     "id": "xgram1-3",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--cross-line",
+      "הלכה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "הלכה"
+     ]
+    },
+    {
+     "id": "xgram1-4",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--cross-line",
+      "מצוה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "מצוה"
+     ]
+    },
+    {
+     "id": "xgram1-5",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--cross-line",
+      "דבר"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "דבר"
+     ]
+    },
+    {
+     "id": "xgram1-6",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--cross-line",
+      "תורה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות",
+      "תורה"
+     ]
+    },
+    {
+     "id": "xgram1-7",
+     "tier": "x",
+     "dart": [
+      "--grammar-suffixes",
+      "--cross-line",
+      "תורה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "סיומות דקדוקיות",
+      "תורה"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xgram2",
+   "name": "Grammar options, several words",
+   "queries": [
+    {
+     "id": "xgram2-1",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--cross-line",
+      "בית",
+      "מדרש"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "בית",
+      "מדרש"
+     ]
+    },
+    {
+     "id": "xgram2-2",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--cross-line",
+      "תלמיד",
+      "חכם"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "תלמיד",
+      "חכם"
+     ]
+    },
+    {
+     "id": "xgram2-3",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--cross-line",
+      "שלחן",
+      "ערוך",
+      "אורח"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "שלחן",
+      "ערוך",
+      "אורח"
+     ]
+    },
+    {
+     "id": "xgram2-4",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--cross-line",
+      "דבר",
+      "תורה",
+      "בבית",
+      "הכנסת"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "דבר",
+      "תורה",
+      "בבית",
+      "הכנסת"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xpart2",
+   "name": "Part of word, several words",
+   "queries": [
+    {
+     "id": "xpart2-1",
+     "tier": "x",
+     "dart": [
+      "--partial",
+      "--cross-line",
+      "אמר",
+      "רבי"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "חלק ממילה",
+      "אמר",
+      "רבי"
+     ]
+    },
+    {
+     "id": "xpart2-2",
+     "tier": "x",
+     "dart": [
+      "--partial",
+      "--cross-line",
+      "בית",
+      "דין"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "חלק ממילה",
+      "בית",
+      "דין"
+     ]
+    },
+    {
+     "id": "xpart2-3",
+     "tier": "x",
+     "dart": [
+      "--partial",
+      "--cross-line",
+      "כל",
+      "מקום",
+      "אשר"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "חלק ממילה",
+      "כל",
+      "מקום",
+      "אשר"
+     ]
+    },
+    {
+     "id": "xpart2-4",
+     "tier": "x",
+     "dart": [
+      "--partial",
+      "--cross-line",
+      "או",
+      "שהושיבה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "חלק ממילה",
+      "או",
+      "שהושיבה"
+     ]
+    },
+    {
+     "id": "xpart2-5",
+     "tier": "x",
+     "dart": [
+      "--partial",
+      "--cross-line",
+      "כל",
+      "שהושיבה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "חלק ממילה",
+      "כל",
+      "שהושיבה"
+     ]
+    },
+    {
+     "id": "xpart2-6",
+     "tier": "x",
+     "dart": [
+      "--partial",
+      "--cross-line",
+      "אמר",
+      "טוטפת"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "חלק ממילה",
+      "אמר",
+      "טוטפת"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xpresuf2",
+   "name": "Prefixes + suffixes, several words",
+   "queries": [
+    {
+     "id": "xpresuf2-1",
+     "tier": "x",
+     "dart": [
+      "--prefixes",
+      "--suffixes",
+      "--cross-line",
+      "בית",
+      "דין"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות,סיומות",
+      "בית",
+      "דין"
+     ]
+    },
+    {
+     "id": "xpresuf2-2",
+     "tier": "x",
+     "dart": [
+      "--prefixes",
+      "--suffixes",
+      "--cross-line",
+      "אמר",
+      "רבי",
+      "יוחנן"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות,סיומות",
+      "אמר",
+      "רבי",
+      "יוחנן"
+     ]
+    },
+    {
+     "id": "xpresuf2-3",
+     "tier": "x",
+     "dart": [
+      "--prefixes",
+      "--suffixes",
+      "--cross-line",
+      "תלמוד",
+      "תורה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות,סיומות",
+      "תלמוד",
+      "תורה"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xktiv2",
+   "name": "Full / defective, several words",
+   "queries": [
+    {
+     "id": "xktiv2-1",
+     "tier": "x",
+     "dart": [
+      "--ktiv",
+      "--cross-line",
+      "שולחן",
+      "ערוך"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "כתיב מלא/חסר",
+      "שולחן",
+      "ערוך"
+     ]
+    },
+    {
+     "id": "xktiv2-2",
+     "tier": "x",
+     "dart": [
+      "--ktiv",
+      "--cross-line",
+      "שולחן",
+      "ערוך",
+      "חושן",
+      "משפט"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "כתיב מלא/חסר",
+      "שולחן",
+      "ערוך",
+      "חושן",
+      "משפט"
+     ]
+    },
+    {
+     "id": "xktiv2-3",
+     "tier": "x",
+     "dart": [
+      "--ktiv",
+      "--cross-line",
+      "ירושלים"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "כתיב מלא/חסר",
+      "ירושלים"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xtypo2",
+   "name": "Typos, several words",
+   "queries": [
+    {
+     "id": "xtypo2-1",
+     "tier": "x",
+     "dart": [
+      "--typos",
+      "--cross-line",
+      "שולחן",
+      "ערוך"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "שגיאות כתיב",
+      "שולחן",
+      "ערוך"
+     ]
+    },
+    {
+     "id": "xtypo2-2",
+     "tier": "x",
+     "dart": [
+      "--typos",
+      "--cross-line",
+      "בית",
+      "המדרש",
+      "הגדול"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "שגיאות כתיב",
+      "בית",
+      "המדרש",
+      "הגדול"
+     ]
+    },
+    {
+     "id": "xtypo2-3",
+     "tier": "x",
+     "dart": [
+      "--typos",
+      "--cross-line",
+      "ירושלים"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "שגיאות כתיב",
+      "ירושלים"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xaram",
+   "name": "Aramaic affixes",
+   "queries": [
+    {
+     "id": "xaram-1",
+     "tier": "x",
+     "dart": [
+      "--aramaic-prefixes",
+      "--aramaic-suffixes",
+      "--cross-line",
+      "ביתא"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות ארמיות,סיומות ארמיות",
+      "ביתא"
+     ]
+    },
+    {
+     "id": "xaram-2",
+     "tier": "x",
+     "dart": [
+      "--aramaic-prefixes",
+      "--aramaic-suffixes",
+      "--cross-line",
+      "מלכא"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות ארמיות,סיומות ארמיות",
+      "מלכא"
+     ]
+    },
+    {
+     "id": "xaram-3",
+     "tier": "x",
+     "dart": [
+      "--aramaic-prefixes",
+      "--aramaic-suffixes",
+      "--cross-line",
+      "אמר"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות ארמיות,סיומות ארמיות",
+      "אמר"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xcombo",
+   "name": "Several options together",
+   "queries": [
+    {
+     "id": "xcombo-1",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--ktiv",
+      "--cross-line",
+      "שולחן",
+      "ערוך"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות,כתיב מלא/חסר",
+      "שולחן",
+      "ערוך"
+     ]
+    },
+    {
+     "id": "xcombo-2",
+     "tier": "x",
+     "dart": [
+      "--prefixes",
+      "--ktiv",
+      "--cross-line",
+      "שולחן"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות,כתיב מלא/חסר",
+      "שולחן"
+     ]
+    },
+    {
+     "id": "xcombo-3",
+     "tier": "x",
+     "dart": [
+      "--typos",
+      "--partial",
+      "--cross-line",
+      "אמר",
+      "רבי"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "שגיאות כתיב,חלק ממילה",
+      "אמר",
+      "רבי"
+     ]
+    },
+    {
+     "id": "xcombo-4",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--typos",
+      "--cross-line",
+      "תורה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות,שגיאות כתיב",
+      "תורה"
+     ]
+    },
+    {
+     "id": "xcombo-5",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--ktiv",
+      "--typos",
+      "--cross-line",
+      "שולחן"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות,כתיב מלא/חסר,שגיאות כתיב",
+      "שולחן"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xpara",
+   "name": "Same paragraph with options",
+   "queries": [
+    {
+     "id": "xpara-1",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--scope",
+      "paragraph",
+      "תורה",
+      "מצוה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "--scope",
+      "paragraph",
+      "תורה",
+      "מצוה"
+     ]
+    },
+    {
+     "id": "xpara-2",
+     "tier": "x",
+     "dart": [
+      "--partial",
+      "--scope",
+      "paragraph",
+      "אמר",
+      "רבי"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "חלק ממילה",
+      "--scope",
+      "paragraph",
+      "אמר",
+      "רבי"
+     ]
+    },
+    {
+     "id": "xpara-3",
+     "tier": "x",
+     "dart": [
+      "--scope",
+      "paragraph",
+      "לא",
+      "כל",
+      "אמר"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "paragraph",
+      "לא",
+      "כל",
+      "אמר"
+     ]
+    },
+    {
+     "id": "xpara-4",
+     "tier": "x",
+     "dart": [
+      "--ktiv",
+      "--scope",
+      "paragraph",
+      "שולחן",
+      "ערוך"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "כתיב מלא/חסר",
+      "--scope",
+      "paragraph",
+      "שולחן",
+      "ערוך"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xsect",
+   "name": "Same section with options",
+   "queries": [
+    {
+     "id": "xsect-1",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--scope",
+      "section",
+      "תורה",
+      "מצוה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "--scope",
+      "section",
+      "תורה",
+      "מצוה"
+     ]
+    },
+    {
+     "id": "xsect-2",
+     "tier": "x",
+     "dart": [
+      "--partial",
+      "--scope",
+      "section",
+      "אמר",
+      "רבי"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "חלק ממילה",
+      "--scope",
+      "section",
+      "אמר",
+      "רבי"
+     ]
+    },
+    {
+     "id": "xsect-3",
+     "tier": "x",
+     "dart": [
+      "--scope",
+      "section",
+      "לא",
+      "כל",
+      "אמר"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "section",
+      "לא",
+      "כל",
+      "אמר"
+     ]
+    },
+    {
+     "id": "xsect-4",
+     "tier": "x",
+     "dart": [
+      "--scope",
+      "section",
+      "אמר",
+      "רבי",
+      "יוחנן",
+      "שמעון"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "section",
+      "אמר",
+      "רבי",
+      "יוחנן",
+      "שמעון"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xdist",
+   "name": "Word distance 30",
+   "queries": [
+    {
+     "id": "xdist-1",
+     "tier": "x",
+     "dart": [
+      "--distance",
+      "30",
+      "--cross-line",
+      "אמר",
+      "משה",
+      "ישראל"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--distance",
+      "30",
+      "אמר",
+      "משה",
+      "ישראל"
+     ]
+    },
+    {
+     "id": "xdist-2",
+     "tier": "x",
+     "dart": [
+      "--distance",
+      "30",
+      "--any-order",
+      "אמר",
+      "משה",
+      "ישראל"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--distance",
+      "30",
+      "--any-order",
+      "אמר",
+      "משה",
+      "ישראל"
+     ]
+    },
+    {
+     "id": "xdist-3",
+     "tier": "x",
+     "dart": [
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "--distance",
+      "10",
+      "--cross-line",
+      "תורה",
+      "מצוה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "--distance",
+      "10",
+      "תורה",
+      "מצוה"
+     ]
+    },
+    {
+     "id": "xdist-4",
+     "tier": "x",
+     "dart": [
+      "--distance",
+      "30",
+      "--cross-line",
+      "לא",
+      "כל"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--distance",
+      "30",
+      "לא",
+      "כל"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xmatch",
+   "name": "Any / most / at least words",
+   "queries": [
+    {
+     "id": "xmatch-1",
+     "tier": "x",
+     "dart": [
+      "--scope",
+      "paragraph",
+      "--match",
+      "any",
+      "אמר",
+      "רבי",
+      "תנא"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "paragraph",
+      "--match",
+      "any",
+      "אמר",
+      "רבי",
+      "תנא"
+     ]
+    },
+    {
+     "id": "xmatch-2",
+     "tier": "x",
+     "dart": [
+      "--scope",
+      "paragraph",
+      "--match",
+      "most",
+      "אמר",
+      "רבי",
+      "יוחנן",
+      "בן",
+      "זכאי"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "paragraph",
+      "--match",
+      "most",
+      "אמר",
+      "רבי",
+      "יוחנן",
+      "בן",
+      "זכאי"
+     ]
+    },
+    {
+     "id": "xmatch-3",
+     "tier": "x",
+     "dart": [
+      "--scope",
+      "paragraph",
+      "--match",
+      "atleast",
+      "--match-count",
+      "2",
+      "אברהם",
+      "יצחק",
+      "יעקב"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "paragraph",
+      "--match",
+      "atleast",
+      "--match-count",
+      "2",
+      "אברהם",
+      "יצחק",
+      "יעקב"
+     ]
+    },
+    {
+     "id": "xmatch-4",
+     "tier": "x",
+     "dart": [
+      "--match",
+      "most",
+      "--cross-line",
+      "אמר",
+      "רבי",
+      "יוחנן",
+      "בן",
+      "זכאי"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--match",
+      "most",
+      "אמר",
+      "רבי",
+      "יוחנן",
+      "בן",
+      "זכאי"
+     ]
+    },
+    {
+     "id": "xmatch-5",
+     "tier": "x",
+     "dart": [
+      "--match",
+      "any",
+      "--cross-line",
+      "זרזיר",
+      "טוטפת"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--match",
+      "any",
+      "זרזיר",
+      "טוטפת"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xneg",
+   "name": "Negative words",
+   "queries": [
+    {
+     "id": "xneg-1",
+     "tier": "x",
+     "dart": [
+      "--exclude",
+      "רבי יוחנן",
+      "--cross-line",
+      "אמר"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--exclude",
+      "רבי יוחנן",
+      "אמר"
+     ]
+    },
+    {
+     "id": "xneg-2",
+     "tier": "x",
+     "dart": [
+      "--exclude",
+      "רבי",
+      "--cross-line",
+      "אמר",
+      "יהודה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--exclude",
+      "רבי",
+      "אמר",
+      "יהודה"
+     ]
+    },
+    {
+     "id": "xneg-3",
+     "tier": "x",
+     "dart": [
+      "--prefixes",
+      "--exclude",
+      "משה",
+      "--cross-line",
+      "רבנו"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--options",
+      "קידומות",
+      "--exclude",
+      "משה",
+      "רבנו"
+     ]
+    },
+    {
+     "id": "xneg-4",
+     "tier": "x",
+     "dart": [
+      "--scope",
+      "paragraph",
+      "--exclude",
+      "תורה",
+      "משה",
+      "ישראל"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "paragraph",
+      "--exclude",
+      "תורה",
+      "משה",
+      "ישראל"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xlong",
+   "name": "Long exact phrase (5, 10, 20, 40 words)",
+   "queries": [
+    {
+     "id": "xlong-1",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית"
+     ]
+    },
+    {
+     "id": "xlong-2",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן"
+     ]
+    },
+    {
+     "id": "xlong-3",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן",
+      "עד",
+      "סוף",
+      "האשמורה",
+      "הראשונה",
+      "דברי",
+      "רבי",
+      "אליעזר",
+      "וחכמים",
+      "אומרים",
+      "עד"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן",
+      "עד",
+      "סוף",
+      "האשמורה",
+      "הראשונה",
+      "דברי",
+      "רבי",
+      "אליעזר",
+      "וחכמים",
+      "אומרים",
+      "עד"
+     ]
+    },
+    {
+     "id": "xlong-4",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן",
+      "עד",
+      "סוף",
+      "האשמורה",
+      "הראשונה",
+      "דברי",
+      "רבי",
+      "אליעזר",
+      "וחכמים",
+      "אומרים",
+      "עד",
+      "חצות",
+      "רבן",
+      "גמליאל",
+      "אומר",
+      "עד",
+      "שיעלה",
+      "עמוד",
+      "השחר",
+      "מעשה",
+      "ובאו",
+      "בניו",
+      "מבית",
+      "המשתה",
+      "אמרו",
+      "לו",
+      "לא",
+      "קרינו",
+      "את",
+      "שמע"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן",
+      "עד",
+      "סוף",
+      "האשמורה",
+      "הראשונה",
+      "דברי",
+      "רבי",
+      "אליעזר",
+      "וחכמים",
+      "אומרים",
+      "עד",
+      "חצות",
+      "רבן",
+      "גמליאל",
+      "אומר",
+      "עד",
+      "שיעלה",
+      "עמוד",
+      "השחר",
+      "מעשה",
+      "ובאו",
+      "בניו",
+      "מבית",
+      "המשתה",
+      "אמרו",
+      "לו",
+      "לא",
+      "קרינו",
+      "את",
+      "שמע"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xlongpar",
+   "name": "Long query, same paragraph (10, 20, 40 words)",
+   "queries": [
+    {
+     "id": "xlongpar-1",
+     "tier": "x",
+     "dart": [
+      "--scope",
+      "paragraph",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "paragraph",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן"
+     ]
+    },
+    {
+     "id": "xlongpar-2",
+     "tier": "x",
+     "dart": [
+      "--scope",
+      "paragraph",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן",
+      "עד",
+      "סוף",
+      "האשמורה",
+      "הראשונה",
+      "דברי",
+      "רבי",
+      "אליעזר",
+      "וחכמים",
+      "אומרים",
+      "עד"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "paragraph",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן",
+      "עד",
+      "סוף",
+      "האשמורה",
+      "הראשונה",
+      "דברי",
+      "רבי",
+      "אליעזר",
+      "וחכמים",
+      "אומרים",
+      "עד"
+     ]
+    },
+    {
+     "id": "xlongpar-3",
+     "tier": "x",
+     "dart": [
+      "--scope",
+      "paragraph",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן",
+      "עד",
+      "סוף",
+      "האשמורה",
+      "הראשונה",
+      "דברי",
+      "רבי",
+      "אליעזר",
+      "וחכמים",
+      "אומרים",
+      "עד",
+      "חצות",
+      "רבן",
+      "גמליאל",
+      "אומר",
+      "עד",
+      "שיעלה",
+      "עמוד",
+      "השחר",
+      "מעשה",
+      "ובאו",
+      "בניו",
+      "מבית",
+      "המשתה",
+      "אמרו",
+      "לו",
+      "לא",
+      "קרינו",
+      "את",
+      "שמע"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--scope",
+      "paragraph",
+      "מאימתי",
+      "קורין",
+      "את",
+      "שמע",
+      "בערבית",
+      "משעה",
+      "שהכהנים",
+      "נכנסים",
+      "לאכול",
+      "בתרומתן",
+      "עד",
+      "סוף",
+      "האשמורה",
+      "הראשונה",
+      "דברי",
+      "רבי",
+      "אליעזר",
+      "וחכמים",
+      "אומרים",
+      "עד",
+      "חצות",
+      "רבן",
+      "גמליאל",
+      "אומר",
+      "עד",
+      "שיעלה",
+      "עמוד",
+      "השחר",
+      "מעשה",
+      "ובאו",
+      "בניו",
+      "מבית",
+      "המשתה",
+      "אמרו",
+      "לו",
+      "לא",
+      "קרינו",
+      "את",
+      "שמע"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xcommon",
+   "name": "Common phrases",
+   "queries": [
+    {
+     "id": "xcommon-1",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "לא",
+      "כל"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "לא",
+      "כל"
+     ]
+    },
+    {
+     "id": "xcommon-2",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "על",
+      "כל"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "על",
+      "כל"
+     ]
+    },
+    {
+     "id": "xcommon-3",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "לא",
+      "היה",
+      "לו"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "לא",
+      "היה",
+      "לו"
+     ]
+    },
+    {
+     "id": "xcommon-4",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "כל",
+      "מי",
+      "שלא"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "כל",
+      "מי",
+      "שלא"
+     ]
+    },
+    {
+     "id": "xcommon-5",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "אמר",
+      "לו",
+      "לא"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "אמר",
+      "לו",
+      "לא"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xshort",
+   "name": "Short words",
+   "queries": [
+    {
+     "id": "xshort-1",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "א"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "א"
+     ]
+    },
+    {
+     "id": "xshort-2",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "לא"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "לא"
+     ]
+    },
+    {
+     "id": "xshort-3",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "את",
+      "כל"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "את",
+      "כל"
+     ]
+    },
+    {
+     "id": "xshort-4",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "ו"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "ו"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xforms",
+   "name": "Written forms",
+   "queries": [
+    {
+     "id": "xforms-1",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "רש\"י"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "רש\"י"
+     ]
+    },
+    {
+     "id": "xforms-2",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "רמב״ם"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "רמב״ם"
+     ]
+    },
+    {
+     "id": "xforms-3",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "ר'",
+      "יוחנן"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "ר'",
+      "יוחנן"
+     ]
+    },
+    {
+     "id": "xforms-4",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "בית־דין"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "בית־דין"
+     ]
+    },
+    {
+     "id": "xforms-5",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "בית-דין"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "בית-דין"
+     ]
+    },
+    {
+     "id": "xforms-6",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "חז\"ל",
+      "אמרו"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "חז\"ל",
+      "אמרו"
+     ]
+    },
+    {
+     "id": "xforms-7",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "תשובה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "תשובה"
+     ]
+    },
+    {
+     "id": "xforms-8",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "123"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "123"
+     ]
+    },
+    {
+     "id": "xforms-9",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "ע\"א"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "ע\"א"
+     ]
+    },
+    {
+     "id": "xforms-10",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "וכו'"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "וכו'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xnikud",
+   "name": "Vocalized words",
+   "queries": [
+    {
+     "id": "xnikud-1",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "שָׁלוֹם"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "שָׁלוֹם"
+     ]
+    },
+    {
+     "id": "xnikud-2",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "תּוֹרָה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "תּוֹרָה"
+     ]
+    },
+    {
+     "id": "xnikud-3",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "--cross-line",
+      "בַּיִת",
+      "גָּדוֹל"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "exact",
+      "בַּיִת",
+      "גָּדוֹל"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfuzzy1",
+   "name": "Fuzzy 1, several words",
+   "queries": [
+    {
+     "id": "xfuzzy1-1",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "fuzzy",
+      "--fuzzy-distance",
+      "1",
+      "שולחן",
+      "ערוך"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "fuzzy",
+      "--distance",
+      "1",
+      "שולחן",
+      "ערוך"
+     ]
+    },
+    {
+     "id": "xfuzzy1-2",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "fuzzy",
+      "--fuzzy-distance",
+      "1",
+      "בית",
+      "המדרש",
+      "הגדול"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "fuzzy",
+      "--distance",
+      "1",
+      "בית",
+      "המדרש",
+      "הגדול"
+     ]
+    },
+    {
+     "id": "xfuzzy1-3",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "fuzzy",
+      "--fuzzy-distance",
+      "1",
+      "אמר"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "fuzzy",
+      "--distance",
+      "1",
+      "אמר"
+     ]
+    },
+    {
+     "id": "xfuzzy1-4",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "fuzzy",
+      "--fuzzy-distance",
+      "1",
+      "מלך"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "fuzzy",
+      "--distance",
+      "1",
+      "מלך"
+     ]
+    },
+    {
+     "id": "xfuzzy1-5",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "fuzzy",
+      "--fuzzy-distance",
+      "1",
+      "תלמיד",
+      "חכם",
+      "שלמד",
+      "תורה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "fuzzy",
+      "--distance",
+      "1",
+      "תלמיד",
+      "חכם",
+      "שלמד",
+      "תורה"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xfuzzy2",
+   "name": "Fuzzy 2, several words",
+   "queries": [
+    {
+     "id": "xfuzzy2-1",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "fuzzy",
+      "--fuzzy-distance",
+      "2",
+      "שולחן",
+      "ערוך"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "fuzzy",
+      "--distance",
+      "2",
+      "שולחן",
+      "ערוך"
+     ]
+    },
+    {
+     "id": "xfuzzy2-2",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "fuzzy",
+      "--fuzzy-distance",
+      "2",
+      "בית",
+      "המדרש",
+      "הגדול"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "fuzzy",
+      "--distance",
+      "2",
+      "בית",
+      "המדרש",
+      "הגדול"
+     ]
+    },
+    {
+     "id": "xfuzzy2-3",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "fuzzy",
+      "--fuzzy-distance",
+      "2",
+      "אמר"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "fuzzy",
+      "--distance",
+      "2",
+      "אמר"
+     ]
+    },
+    {
+     "id": "xfuzzy2-4",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "fuzzy",
+      "--fuzzy-distance",
+      "2",
+      "מלך"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "fuzzy",
+      "--distance",
+      "2",
+      "מלך"
+     ]
+    },
+    {
+     "id": "xfuzzy2-5",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "fuzzy",
+      "--fuzzy-distance",
+      "2",
+      "תלמיד",
+      "חכם",
+      "שלמד",
+      "תורה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "fuzzy",
+      "--distance",
+      "2",
+      "תלמיד",
+      "חכם",
+      "שלמד",
+      "תורה"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xrel",
+   "name": "Relevance order with options",
+   "queries": [
+    {
+     "id": "xrel-1",
+     "tier": "x",
+     "dart": [
+      "--order",
+      "relevance",
+      "--otzaria-relevance",
+      "--cross-line",
+      "אמר",
+      "רבי"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--order",
+      "relevance",
+      "אמר",
+      "רבי"
+     ]
+    },
+    {
+     "id": "xrel-2",
+     "tier": "x",
+     "dart": [
+      "--order",
+      "relevance",
+      "--otzaria-relevance",
+      "--cross-line",
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "תורה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--order",
+      "relevance",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "תורה"
+     ]
+    },
+    {
+     "id": "xrel-3",
+     "tier": "x",
+     "dart": [
+      "--order",
+      "relevance",
+      "--otzaria-relevance",
+      "--cross-line",
+      "--ktiv",
+      "שולחן"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--order",
+      "relevance",
+      "--options",
+      "כתיב מלא/חסר",
+      "שולחן"
+     ]
+    },
+    {
+     "id": "xrel-4",
+     "tier": "x",
+     "dart": [
+      "--order",
+      "relevance",
+      "--otzaria-relevance",
+      "--cross-line",
+      "--partial",
+      "יצחק"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--order",
+      "relevance",
+      "--options",
+      "חלק ממילה",
+      "יצחק"
+     ]
+    },
+    {
+     "id": "xrel-5",
+     "tier": "x",
+     "dart": [
+      "--order",
+      "relevance",
+      "--otzaria-relevance",
+      "--cross-line",
+      "תלמוד",
+      "תורה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--order",
+      "relevance",
+      "תלמוד",
+      "תורה"
+     ]
+    },
+    {
+     "id": "xrel-6",
+     "tier": "x",
+     "dart": [
+      "--order",
+      "relevance",
+      "--otzaria-relevance",
+      "--cross-line",
+      "--prefixes",
+      "בית",
+      "המדרש"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--order",
+      "relevance",
+      "--options",
+      "קידומות",
+      "בית",
+      "המדרש"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xgen",
+   "name": "Generation order with options",
+   "queries": [
+    {
+     "id": "xgen-1",
+     "tier": "x",
+     "dart": [
+      "--order",
+      "generation",
+      "--generations",
+      "@generations",
+      "--cross-line",
+      "אמר",
+      "רבי"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--order",
+      "generation",
+      "--generations",
+      "@generations",
+      "אמר",
+      "רבי"
+     ]
+    },
+    {
+     "id": "xgen-2",
+     "tier": "x",
+     "dart": [
+      "--order",
+      "generation",
+      "--generations",
+      "@generations",
+      "--cross-line",
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "תורה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--order",
+      "generation",
+      "--generations",
+      "@generations",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "תורה"
+     ]
+    },
+    {
+     "id": "xgen-3",
+     "tier": "x",
+     "dart": [
+      "--order",
+      "generation",
+      "--generations",
+      "@generations",
+      "--cross-line",
+      "--partial",
+      "אמר"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--order",
+      "generation",
+      "--generations",
+      "@generations",
+      "--options",
+      "חלק ממילה",
+      "אמר"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xbooks",
+   "name": "Book filter with options",
+   "queries": [
+    {
+     "id": "xbooks-1",
+     "tier": "x",
+     "dart": [
+      "--books",
+      "top:50",
+      "--cross-line",
+      "אמר",
+      "רבי"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--books",
+      "top:50",
+      "אמר",
+      "רבי"
+     ]
+    },
+    {
+     "id": "xbooks-2",
+     "tier": "x",
+     "dart": [
+      "--books",
+      "top:50",
+      "--cross-line",
+      "--grammar-prefixes",
+      "--grammar-suffixes",
+      "תורה"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--books",
+      "top:50",
+      "--options",
+      "קידומות דקדוקיות,סיומות דקדוקיות",
+      "תורה"
+     ]
+    },
+    {
+     "id": "xbooks-3",
+     "tier": "x",
+     "dart": [
+      "--books",
+      "top:50",
+      "--cross-line",
+      "--partial",
+      "אמר"
+     ],
+     "cs": null,
+     "otz": [
+      "--mode",
+      "advanced",
+      "--books",
+      "top:50",
+      "--options",
+      "חלק ממילה",
+      "אמר"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xregex",
+   "name": "User regex",
+   "queries": [
+    {
+     "id": "xregex-1",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/ו?אמר(ו|ה)? רב/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-2",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/(אמר|תני) רבי (יוחנן|עקיבא)/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-3",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/שלום$/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-4",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/^\\d+/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-5",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/[א-ת]{15,}/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-6",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/\\bשבת\\b.*\\bתשובה\\b/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-7",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/רש\"י/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-8",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/בית[ -]דין/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-9",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/^.{1,5}$/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-10",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/תור[הת] מ/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-11",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/אמר ר.? יוחנן/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-12",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/(?i)rashi/"
+     ],
+     "cs": null,
+     "otz": null
+    },
+    {
+     "id": "xregex-13",
+     "tier": "x",
+     "dart": [
+      "--mode",
+      "exact",
+      "/משה, /"
+     ],
+     "cs": null,
+     "otz": null
+    }
+   ]
+  }
+ ]
+}

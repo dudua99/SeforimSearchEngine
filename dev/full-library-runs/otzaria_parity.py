@@ -211,7 +211,7 @@ def main():
     ap.add_argument("--otzaria-relevance", action="store_true", help="ours: relevance ranked as Otzaria 7.6.2")
     o = ap.parse_args()
     out = Path(o.out); (out / "logs").mkdir(parents=True, exist_ok=True)
-    spec = json.loads((HERE / "search-speed-by-type-queries.json").read_text(encoding="utf-8"))
+    spec = json.loads((HERE / os.environ.get("PARITY_QUERIES", "search-speed-by-type-queries.json")).read_text(encoding="utf-8"))
     cases = type_cases(spec) + [c for st in SETS for c in set_cases(st)]
     if o.only:
         only = set(o.only.split(","))
