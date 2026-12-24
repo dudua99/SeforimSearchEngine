@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   db:
-    strategy: { matrix: { tag: [v37-20261105163520, v44-20261218123905] } }
+    strategy: { matrix: { tag: [v44-20261218123905] } }
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
@@ -29,71 +29,14 @@ jobs:
           printf 'OUT_DIR=/c/bench\nDB_TAG=%s\n' "${{ matrix.tag }}" > dev/full-library-runs/full-library.local.env
           dev/full-library-runs/run-all.sh --steps db
           rm -f /c/bench/data/seforim.db
-  compare:
-    needs: db
-    strategy:
-      fail-fast: false
-      matrix: { what: [speed-x, speed-std, parity-x, parity-std] }
-    name: ${{ matrix.what }}
-    runs-on: windows-latest
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v4
-        with: { submodules: recursive }
-      - uses: ./.github/actions/full-library-setup
-        with: { db_tag: v37-20261105163520 }
-      - uses: dart-lang/setup-dart@v1
-      - name: tools and Otzaria's index
-        shell: bash
-        run: |
-          printf 'TOOLS="engine otzaria"\nINDEXES="otzaria"\n' >> dev/full-library-runs/full-library.local.env
-          mkdir -p /c/bench
-          dev/full-library-runs/run-all.sh --steps detect,db,build-tools,build-indexes 2>&1 | tee /c/bench/machine-and-builds.log
-          rc=${PIPESTATUS[0]}
-          dev/full-library-runs/run-all.sh --steps detect > /c/bench/machine.txt 2>&1 || true
-          exit $rc
-      - name: Dart demo and ours index (keep marks + lines of parts)
-        shell: bash
-        run: |
-          set -o pipefail
-          (cd otzaria && dart pub get >/dev/null)
-          (cd otzaria/demo && dart pub get >/dev/null && dart build cli -t bin/otzaria_demo.dart -o C:/bench/dartcli 2>&1 | tail -5)
-          DB="$(python -I dev/full-library-runs/find_or_download_seforim_db.py C:/bench/data --find-only | tail -n1)"
-          echo "DB=$DB" >> "$GITHUB_ENV"
-          C:/bench/dartcli/bundle/bin/otzaria_demo.exe build --native "$PWD/target/release/seforim_search_native.dll" \
-            --db "$DB" --index C:/bench/indexes/ours-marks --keep-marks --text-parts 2>&1 | tee /c/bench/logs/build-marks.log | sed 's/[^ -~]/?/g' | grep -vE '^  [0-9]+ lines, '
-      - name: measure
-        shell: bash
-        env: { WHAT: "${{ matrix.what }}" }
-        run: |
-          set -o pipefail
-          mkdir -p /c/bench/res
-          export TYPESPEED_MACHINE="$(grep -E '^(OS|CPU):' /c/bench/machine.txt | tr '\n' ';' | sed 's/[^ -~]/?/g')"
-          common=(--lib "$PWD/target/release/seforim_search_native.dll" --index C:/bench/indexes/ours-marks --db "$DB" \
-            --dart C:/bench/dartcli/bundle/bin/otzaria_demo.exe --out C:/bench/res \
-            --otz dev/otzaria-reference-engine/target/release/otzaria-reference-engine.exe --otz-index C:/bench/indexes/otzaria)
-          case "$WHAT" in
-            speed-x)    python -I -X utf8 dev/full-library-runs/search_speed_by_type.py "${common[@]}" --queries dev/full-library-runs/queries-x-speed.json ;;
-            speed-std)  python -I -X utf8 dev/full-library-runs/search_speed_by_type.py "${common[@]}" --queries dev/full-library-runs/search-speed-by-type-queries.json ;;
-            parity-x)   PARITY_QUERIES=queries-x-parity.json python -I -X utf8 dev/full-library-runs/otzaria_parity.py "${common[@]}" --variant text_parts --otzaria-relevance --diff-max 300000 \
-                          --only "$(python -I -X utf8 -c "import json;print(','.join(t['id'] for t in json.load(open('dev/full-library-runs/queries-x-parity.json',encoding='utf8'))['types']))")" ;;
-            parity-std) python -I -X utf8 dev/full-library-runs/otzaria_parity.py "${common[@]}" --variant text_parts --otzaria-relevance --diff-max 300000 ;;
-          esac 2>&1 | sed 's/[^ -~]/?/g'
-      - name: results into the log
-        if: always()
-        shell: bash
-        run: |
-          cd /c/bench; mkdir -p res/logs
-          cp machine.txt logs/build-*.log res/ 2>/dev/null || true
-          for f in res/q-*-engine-timing.log; do [ -f "$f" ] && grep -E '\[timing\]|^\{' "$f" | sed 's/[^ -~]/?/g' > "res/logs/$(basename "$f")"; done || true
-          echo "RES-B64-BEGIN"
-          tar czf - res/*.json res/*.md res/machine.txt res/build-*.log res/logs/*engine-timing.log 2>/dev/null | base64 -w 0 | fold -w 4000 || true
-          echo; echo "RES-B64-END"
   hybrid:
     needs: db
     runs-on: windows-latest
     timeout-minutes: 180
-    env: { DB_TAG: v44-20261218123905 }
+    env:
+      DB_TAG: v44-20261218123905
+      # the ranking Otzaria passes
+      SEFORIM_HYBRID_EXTRA: '{"plain_fusion": true}'
     steps:
       - uses: actions/checkout@v4
         with: { submodules: recursive }
