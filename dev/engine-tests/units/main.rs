@@ -16,6 +16,7 @@ mod index {
 }
 mod inline_suggest;
 mod issue55;
+mod review2;
 mod search {
     mod order;
     mod snippets;

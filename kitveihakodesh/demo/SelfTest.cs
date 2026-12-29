@@ -21,7 +21,7 @@ namespace SeforimSearch.Demo
     /// </summary>
     internal static partial class SelfTest
     {
-        private const int LinesPerBook = 1500;
+        internal const int LinesPerBook = 1500;
 
         public static int Run(string[] args)
         {
@@ -35,6 +35,14 @@ namespace SeforimSearch.Demo
             CreateFixture(db);
             var tests = new (string Name, Action<string, string> Body)[]
             {
+                ("REPRO c1a find in a book after the update commit, before the repack", Review2.Find),
+                ("REPRO c1b resume after the update commit, before the repack", Review2.Resume),
+                ("REPRO c2 a database change while an update runs", Review2.ChangeWhileUpdating),
+                ("REPRO c3 rows held from a cancelled search get their snippet", Review2.CancelledSnippets),
+                ("REPRO c4 busy while the background merge runs", Review2.BusyWhileMerging),
+                ("REPRO c5 a failed text read, then a good one", Review2.FailedRead),
+                ("REPRO c6 an external index that does not open", Review2.ExternalIndex),
+                ("REPRO c7 a user document after ReloadIfChanged", Review2.ReloadUserIndex),
                 ("double dispose returns the connection once", DoubleDispose),
                 ("abandoned enumerator does not keep a pooled connection", AbandonedEnumerator),
                 ("concurrent rents get distinct connections", ConcurrentRent),

@@ -1,0 +1,41 @@
+diff --git a/crates/api/tests/api.rs b/crates/api/tests/api.rs
+index 3d0e31a..3468f45 100644
+--- a/crates/api/tests/api.rs
++++ b/crates/api/tests/api.rs
+@@ -2416,6 +2416,9 @@ mod with_fixture {
+             .log()
+             .iter()
+             .any(|l| l.contains("/releases/download/")));
++        let reloaded = engine.reload().unwrap().reloaded;
++        println!("REPRO m2 reloaded={reloaded} updated={}", outcome.updated);
++        assert!(outcome.updated, "REPRO m2: the set changed (reloaded={reloaded}), updated is false");
+         assert!(engine.reload().unwrap().reloaded);
+         assert_eq!(hits(&engine, fixture::ADDED.1)[0].0, 2);
+     }
+diff --git a/crates/api/tests/model.rs b/crates/api/tests/model.rs
+index efebd7c..fe5b5de 100644
+--- a/crates/api/tests/model.rs
++++ b/crates/api/tests/model.rs
+@@ -107,6 +107,22 @@ mod with_fixture {
+         assert_eq!(info.license[0].text, "A");
+     }
+ 
++    /// REPRO: a deleted model file is downloaded again by the next check.
++    #[test]
++    fn repro_m1_a_lost_model_file_is_repaired() {
++        let scratch = Scratch::new("lost-file");
++        let fixture = fixture::write(&scratch.0.join("fixture"));
++        let vectors = scratch.0.join("vectors");
++        run(&request(&vectors, &fixture)).unwrap();
++        let dir = model::models_dir(&vectors).join(checksum(&fixture.model_path));
++        std::fs::remove_file(dir.join(fixture.model_path.file_name().unwrap())).unwrap();
++        assert!(matches!(Engine::open(OpenRequest::new(&vectors)), Err(Error::ModelMissing(_))));
++        let outcome = run(&request(&vectors, &fixture)).unwrap();
++        let open = Engine::open(OpenRequest::new(&vectors)).is_ok();
++        println!("REPRO m1 updated={} downloaded={} opens={open}", outcome.updated, outcome.model.as_ref().unwrap().downloaded);
++        assert!(open, "REPRO m1: the engine does not open after the check");
++    }
++
+     /// The served graph is not the one the catalogue pins: refused, nothing installed.
+     #[test]
+     fn a_model_that_is_not_the_catalogue_s_is_refused() {

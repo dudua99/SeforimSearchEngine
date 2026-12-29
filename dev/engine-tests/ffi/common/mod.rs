@@ -79,6 +79,16 @@ pub fn round_trip(msgpack: bool) {
         let big = 1u64 << 62;
         let book = big;
         let line = |n: u64| big + n;
+        let wrong = enc(
+            msgpack,
+            &json!([
+                {"line_id": line(20), "position": line(20), "book_id": book + 7, "text": "one", "values": {"tag": "/c/a"}},
+                {"line_id": line(21), "position": line(21), "book_id": book + 7, "text": "two", "values": {"tag": "c/b"}},
+            ]),
+        );
+        assert_eq!(se_writer_add_lines_values(w, wrong.as_ptr(), wrong.len()), -1);
+        assert_eq!(se_writer_commit(w, "".as_ptr(), 0), 0);
+        assert_eq!(se_index_num_lines(uh), 0, "REPRO f1: a refused batch adds none");
         let lines = enc(
             msgpack,
             &json!([
