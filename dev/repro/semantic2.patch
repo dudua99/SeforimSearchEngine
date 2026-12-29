@@ -1,0 +1,239 @@
+diff --git a/crates/engine/src/semantic/ivf/layout.rs b/crates/engine/src/semantic/ivf/layout.rs
+index 96cf60c..9afff8d 100644
+--- a/crates/engine/src/semantic/ivf/layout.rs
++++ b/crates/engine/src/semantic/ivf/layout.rs
+@@ -869,6 +869,13 @@ impl IvfLayout {
+         ListIds(self.map[self.ids_range(list)].as_chunks::<8>().0)
+     }
+ 
++    /// The file's pages leave memory, as under memory pressure.
++    #[cfg(all(test, target_os = "linux"))]
++    pub(crate) fn evict(&self) {
++        self.map.advise(memmap2::Advice::PageOut).unwrap();
++        super::fileio::drop_cached(&std::fs::File::open(&self.path).unwrap(), 0, 0);
++    }
++
+     /// Ask the OS to read `ranges` of the file ahead; see [`super::prefetch::willneed`].
+     pub fn willneed(&self, ranges: impl IntoIterator<Item = Range<usize>>) -> usize {
+         super::prefetch::willneed(&self.map, ranges)
+diff --git a/crates/engine/src/semantic/ivf/merge.rs b/crates/engine/src/semantic/ivf/merge.rs
+index 3445951..4d22095 100644
+--- a/crates/engine/src/semantic/ivf/merge.rs
++++ b/crates/engine/src/semantic/ivf/merge.rs
+@@ -386,6 +386,8 @@ fn write_lists(
+         .map(|range| (range.end - range.start) as usize)
+         .max()
+         .unwrap_or(0);
++    #[cfg(test)]
++    tests::pass1_done();
+     let taken = AtomicUsize::new(0);
+     let read: Vec<std::sync::atomic::AtomicBool> = ranges
+         .iter()
+@@ -431,6 +433,8 @@ fn write_lists(
+                         &mut keys,
+                         || {
+                             read[r].store(true, Ordering::Release);
++                            #[cfg(test)]
++                            let _waiting = tests::Waiting(std::time::Instant::now());
+                             while !read[..r].iter().all(|done| done.load(Ordering::Acquire)) {
+                                 if fault.lock().expect("unpoisoned").is_some() {
+                                     return false;
+diff --git a/crates/engine/src/semantic/ivf/merge_tests.rs b/crates/engine/src/semantic/ivf/merge_tests.rs
+index b6afd5a..0171e30 100644
+--- a/crates/engine/src/semantic/ivf/merge_tests.rs
++++ b/crates/engine/src/semantic/ivf/merge_tests.rs
+@@ -308,3 +308,95 @@ fn a_full_disk_is_its_own_error() {
+         "{error}"
+     );
+ }
++
++pub(super) static WAITED_US: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++static PASS1: Mutex<Option<std::time::Instant>> = Mutex::new(None);
++
++pub(super) struct Waiting(pub std::time::Instant);
++
++impl Drop for Waiting {
++    fn drop(&mut self) {
++        WAITED_US.fetch_add(self.0.elapsed().as_micros() as u64, Ordering::Relaxed);
++    }
++}
++
++pub(super) fn pass1_done() {
++    *PASS1.lock().unwrap() = Some(std::time::Instant::now());
++}
++
++/// Bytes the machine's disks have written so far.
++fn disk_written() -> u64 {
++    #[cfg(windows)]
++    {
++        let out = std::process::Command::new("powershell")
++            .args(["-NoProfile", "-Command", "(Get-CimInstance Win32_PerfRawData_PerfDisk_PhysicalDisk -Filter \"Name='_Total'\").DiskWriteBytesPersec"])
++            .output()
++            .unwrap();
++        String::from_utf8_lossy(&out.stdout).trim().parse().unwrap()
++    }
++    #[cfg(not(windows))]
++    {
++        // Sectors written, of whole disks only.
++        std::fs::read_to_string("/proc/diskstats")
++            .unwrap()
++            .lines()
++            .map(|line| line.split_whitespace().collect::<Vec<_>>())
++            .filter(|f| std::path::Path::new(&format!("/sys/block/{}/device", f[2])).exists())
++            .map(|f| f[9].parse::<u64>().unwrap() * 512)
++            .sum()
++    }
++}
++
++/// The same relist twice over: every code left in its list, then every code in another.
++#[test]
++#[ignore]
++fn repro5_relist() {
++    const D: usize = 192;
++    const LISTS: usize = 4096;
++    let dir = TempDir::new("repro5_relist");
++    let mut spec = Spec::random(&mut Random(1), D, &[1000; LISTS]);
++    spec.by_residual = false;
++    let source = IvfLayout::open(&spec.write(&dir, "source")).unwrap();
++    drop(spec);
++    let size = std::fs::metadata(source.path()).unwrap().len();
++    println!("index: {} codes, {} MB", source.ntotal(), size >> 20);
++    let centroids = source.all_centroid_bytes().to_vec();
++    for round in 0..2 {
++        for scattered in [false, true] {
++            let out = dir.join("out");
++            std::thread::sleep(std::time::Duration::from_secs(3));
++            WAITED_US.store(0, Ordering::Relaxed);
++            let (before, started) = (disk_written(), std::time::Instant::now());
++            write_relisted(
++                &source,
++                &centroids,
++                |position, own, _| {
++                    let list = if scattered {
++                        (Random(u64::from(position)).next() % LISTS as u64) as usize
++                    } else {
++                        own
++                    };
++                    Ok(Some((position, list)))
++                },
++                &out,
++                DEFAULT_BUDGET,
++                &CancellationToken::new(),
++            )
++            .unwrap();
++            let elapsed = started.elapsed();
++            let pass1 = PASS1.lock().unwrap().unwrap() - started;
++            let written = disk_written() - before;
++            println!(
++                "RESULT round {round} scattered={scattered}: {:.1} s (to the end of pass 1 {:.1} s), \
++                 disk writes {} MB = {:.2}x the index, workers waited {:.1} s in the yield loop ({} threads)",
++                elapsed.as_secs_f64(),
++                pass1.as_secs_f64(),
++                written >> 20,
++                written as f64 / size as f64,
++                WAITED_US.load(Ordering::Relaxed) as f64 / 1e6,
++                std::thread::available_parallelism().unwrap(),
++            );
++            std::fs::remove_file(&out).unwrap();
++        }
++    }
++}
+diff --git a/crates/engine/src/semantic/keyed_set/tests.rs b/crates/engine/src/semantic/keyed_set/tests.rs
+index 159d184..34f7772 100644
+--- a/crates/engine/src/semantic/keyed_set/tests.rs
++++ b/crates/engine/src/semantic/keyed_set/tests.rs
+@@ -1378,3 +1378,94 @@ fn an_unreadable_previous_is_retired_too() {
+     assert!(!set_dir.join(PREVIOUS).exists());
+     assert_eq!(kept(&set_dir), (1, 1));
+ }
++
++#[cfg(target_os = "linux")]
++fn major_faults() -> u64 {
++    let stat = std::fs::read_to_string("/proc/self/stat").unwrap();
++    let rest = &stat[stat.rfind(')').unwrap() + 2..];
++    rest.split_whitespace().nth(9).unwrap().parse().unwrap()
++}
++
++/// The read-ahead of an index whose pages have left memory since the set was opened.
++#[cfg(target_os = "linux")]
++#[test]
++#[ignore]
++fn repro5_prefetch() {
++    use crate::semantic::ivf::layout::tests::Spec;
++    use std::time::Instant;
++    const D: usize = 192;
++    const LISTS: usize = 1024;
++    const PER: usize = 2800;
++    let dir = TempDir::new("repro5_prefetch");
++    let mut spec = Spec::random(&mut Random(1), D, &[PER; LISTS]);
++    spec.by_residual = false;
++    let path = spec.write(&dir, "source");
++    drop(spec);
++    let vectors = IvfVectors::open(&path).unwrap();
++    let starts = (0..=LISTS).map(|l| (l * PER) as u32).collect();
++    let segment = OpenSegment {
++        id: "x".to_string(),
++        vectors,
++        starts,
++        prefetched: (0..=LISTS).map(|_| AtomicBool::new(false)).collect(),
++    };
++    let query = Random(5).unit(D);
++    let run = |name: &str| {
++        let (faults, started) = (major_faults(), Instant::now());
++        segment.prefetch_centroids();
++        let lists = segment.coarse(&query, NPROBE).unwrap();
++        segment.prefetch_lists(&lists);
++        let found = segment.search(&query, 64, &lists).unwrap();
++        println!(
++            "RESULT {name}: {:.0} ms, {} major faults, {} found",
++            started.elapsed().as_secs_f64() * 1e3,
++            major_faults() - faults,
++            found.len()
++        );
++    };
++    std::fs::File::open(&path).unwrap().sync_all().unwrap();
++    let forget = || {
++        segment
++            .prefetched
++            .iter()
++            .for_each(|flag| flag.store(false, Ordering::Relaxed))
++    };
++    for _ in 0..3 {
++        segment.layout().evict();
++        forget();
++        run("pages out, first search since open ");
++        run("pages in,  same search again       ");
++        segment.layout().evict();
++        run("pages out, set still open          ");
++    }
++
++    // A filter's codes: runs of 1 to 3, 20,000 codes, every page in memory.
++    let mut random = Random(9);
++    let mut runs = Vec::new();
++    let mut count = 0;
++    for list in 0..LISTS as u32 {
++        let mut offset = 0;
++        for _ in 0..10 {
++            offset += 1 + (random.next() % 250) as u32;
++            let n = 1 + (random.next() % 3) as u32;
++            runs.push(Run { list, offset, count: n });
++            count += n;
++            offset += n;
++        }
++    }
++    let layout = segment.layout();
++    for round in 0..5 {
++        let started = Instant::now();
++        let extents = layout.willneed(prefetch::runs(layout, &runs, true));
++        let advised = started.elapsed();
++        let started = Instant::now();
++        let mut scores = Vec::new();
++        layout.scorer(&query).unwrap().score_runs(&runs, &mut scores);
++        println!(
++            "RESULT filter round {round}: {count} codes in {} runs: {extents} madvise calls {:.2} ms, scoring {:.2} ms",
++            runs.len(),
++            advised.as_secs_f64() * 1e3,
++            started.elapsed().as_secs_f64() * 1e3,
++        );
++    }
++}
