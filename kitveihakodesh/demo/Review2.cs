@@ -99,18 +99,19 @@ namespace SeforimSearch.Demo
             c = new SeforimDbFtsIndexCoordinator(new SeforimDbSqliteDataSource(db), Path.Combine(dir, "r-change-index"), false, (_, msg, _) =>
             {
                 if (second != null || !msg.Contains("per-book update: 1 changed")) return;
-                Sql(db, $"UPDATE line SET content = 'sigma' WHERE id = {N + 2}; UPDATE book SET contentHash = 2001 WHERE id = 2;");
+                Sql(db, $"INSERT INTO line (id, bookId, lineIndex, content, heRef) VALUES (900002, 2, {N}, 'sigma', ''); UPDATE book SET contentHash = 2001 WHERE id = 2;");
                 second = c!.RebuildIfDbChanged();
             });
             c.Status();
             WaitIdle(c);
-            Sql(db, "UPDATE line SET content = 'omega' WHERE id = 2; UPDATE book SET contentHash = 1001 WHERE id = 1;");
+            Sql(db, $"INSERT INTO line (id, bookId, lineIndex, content, heRef) VALUES (900001, 1, {N}, 'omega', ''); UPDATE book SET contentHash = 1001 WHERE id = 1;");
             Check(c.RebuildIfDbChanged(), "the first change starts an update");
             WaitIdle(c);
             Thread.Sleep(3000);
             WaitIdle(c);
+            bool again = c.RebuildIfDbChanged();
             int omega = c.Search("omega", 0, int.MaxValue, false, 8).Results.Count, sigma = c.Search("sigma", 0, int.MaxValue, false, 8).Results.Count;
-            Console.WriteLine($"REPRO c2 second call={second} omega={omega} sigma={sigma} ready={c.Status().IsReady}");
+            Console.WriteLine($"REPRO c2 second call={second} omega={omega} sigma={sigma} ready={c.Status().IsReady}, a third call would start work: {again}");
             c.Shutdown();
             Check(omega == 1 && sigma == 1, $"omega {omega}, sigma {sigma}");
         }
@@ -153,7 +154,7 @@ namespace SeforimSearch.Demo
             var c = new SeforimDbFtsIndexCoordinator(new SeforimDbSqliteDataSource(db), index, false, (_, _, _) => { });
             c.Status();
             WaitIdle(c);
-            Sql(db, $"INSERT INTO line (id, bookId, lineIndex, content, heRef) VALUES (9001, 2, {N}, 'psi', ''); UPDATE book SET contentHash = 2001 WHERE id = 2;");
+            Sql(db, $"INSERT INTO line (id, bookId, lineIndex, content, heRef) VALUES (900001, 2, {N}, 'psi', ''); UPDATE book SET contentHash = 2001 WHERE id = 2;");
             Check(c.RebuildIfDbChanged(), "the change starts an update");
             string merge = Path.Combine(index, "background_merge.json");
             while (c.IsBusy) Thread.Sleep(1);

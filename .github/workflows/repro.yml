@@ -2,20 +2,27 @@
 name: repro
 on:
   push:
-    branches: [repro3]
+    branches: [repro4]
 permissions:
   contents: read
 jobs:
-  dart:
-    runs-on: ubuntu-latest
+  csharp:
+    runs-on: windows-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/checkout-engine-sources-and-faiss
       - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
       - uses: dart-lang/setup-dart@v1
-      - working-directory: otzaria/demo
+      - name: compile the C# first
+        run: dotnet build kitveihakodesh/demo -c Release -f net10.0 -p:SeforimFetchPrebuiltNative=false
+      - name: the native library (the Dart build hook)
+        working-directory: otzaria/demo
+        shell: bash
         run: |
-          (cd .. && dart pub get >/dev/null)
           dart pub get >/dev/null
-          dart test test/review2_test.dart -r expanded
+          dart test test/native_asset_test.dart -r expanded
+      - run: dotnet build kitveihakodesh/demo -c Release -f net10.0 -p:SeforimFetchPrebuiltNative=false
+      - run: dotnet run --no-build --project kitveihakodesh/demo -c Release -f net10.0 -- selftest
