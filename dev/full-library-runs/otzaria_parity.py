@@ -247,7 +247,7 @@ def main():
     if not 1 <= o.chunk <= 100_000 or not 1 <= o.page <= 100_000 or o.diff_max < 0 or o.sample < 0:
         ap.error("page and chunk must be 1-100000; diff-max and sample must be nonnegative")
     out = Path(o.out); (out / "logs").mkdir(parents=True, exist_ok=True)
-    spec = json.loads((HERE / "search-speed-by-type-queries.json").read_text(encoding="utf-8"))
+    spec = json.loads((HERE / os.environ.get("PARITY_QUERIES", "search-speed-by-type-queries.json")).read_text(encoding="utf-8"))
     cases = type_cases(spec) + [c for st in SETS for c in set_cases(st)]
     if o.only:
         only = set(o.only.split(","))
