@@ -1,15 +1,19 @@
 diff --git a/crates/engine/src/semantic/ivf/layout.rs b/crates/engine/src/semantic/ivf/layout.rs
-index 96cf60c..9afff8d 100644
+index 96cf60c..3e8b8da 100644
 --- a/crates/engine/src/semantic/ivf/layout.rs
 +++ b/crates/engine/src/semantic/ivf/layout.rs
-@@ -869,6 +869,13 @@ impl IvfLayout {
+@@ -869,6 +869,17 @@ impl IvfLayout {
          ListIds(self.map[self.ids_range(list)].as_chunks::<8>().0)
      }
  
 +    /// The file's pages leave memory, as under memory pressure.
 +    #[cfg(all(test, target_os = "linux"))]
 +    pub(crate) fn evict(&self) {
-+        self.map.advise(memmap2::Advice::PageOut).unwrap();
++        // SAFETY: advice only, on this mapping.
++        let done = unsafe {
++            libc::madvise(self.map.as_ptr() as *mut _, self.map.len(), libc::MADV_PAGEOUT)
++        };
++        assert_eq!(done, 0, "{}", std::io::Error::last_os_error());
 +        super::fileio::drop_cached(&std::fs::File::open(&self.path).unwrap(), 0, 0);
 +    }
 +
